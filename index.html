@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>圣诞节快乐！送你一棵会发光的圣诞树 🎄</title>
-  <meta name="description" content="我把三个心愿挂上了圣诞树。听着八音盒的旋律，拆开写给你的圣诞祝福。">
+  <meta name="description" content="我把十二封圣诞来信挂在树上，打开就能随机拆到一封。祝你圣诞快乐！">
   <meta property="og:title" content="圣诞节快乐！送你一棵会发光的圣诞树 🎄">
-  <meta property="og:description" content="我把三个心愿挂上了圣诞树。听着八音盒的旋律，拆开写给你的圣诞祝福。">
+  <meta property="og:description" content="我把十二封圣诞来信挂在树上，打开就能随机拆到一封。祝你圣诞快乐！">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chenangxv.github.io/christmas-gift-1225/">
   <meta property="og:image" content="https://chenangxv.github.io/christmas-gift-1225/cover.jpg">
@@ -14,11 +14,12 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <link rel="preload" href="script.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="letter.woff2?v=chimes" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="winter.css?v=chimes">
+  <link rel="preload" href="letter.woff2?v=post12" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css?v=post12">
   <script src="tree.js?v=chimes" defer></script>
   <script src="scene.js?v=chimes" defer></script>
-  <script src="card.js?v=chimes" defer></script>
+  <script src="friends.js?v=post12" defer></script>
+  <script src="card.js?v=post12" defer></script>
 </head>
 <body>
   <main class="world tree-mode" id="page">
@@ -28,7 +29,7 @@
         <span>Merry</span>
         <span>Christmas</span>
       </h1>
-      <p class="wish"><i aria-hidden="true"></i>圣诞快乐，愿你日日欢喜<i aria-hidden="true"></i></p>
+      <p class="wish"><i aria-hidden="true"></i><span id="wish-text">圣诞快乐，愿你日日欢喜</span><i aria-hidden="true"></i></p>
     </div>
     <div class="ribbon">
       <button id="unwrap" type="button" aria-haspopup="dialog">
@@ -59,7 +60,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
         <div class="letter-view">
-          <article class="paper">
+          <article class="paper" aria-live="polite" aria-atomic="true">
             <div class="post" aria-hidden="true">
               <div class="stamp"></div>
               <div class="cancel"><span>12.25</span></div>
@@ -68,11 +69,12 @@
               </svg>
             </div>
             <h2 id="friend">亲爱的朋友，</h2>
-            <p>这一年，有些日子原本很普通，<br>和你聊了几句，就开心了好久。</p>
-            <p>我把三个心愿挂上了圣诞树。<br>愿你拆到最想要的那份礼物，<br>愿你牵挂的人也正惦记着你，<br>也愿我们说的每一句「下次见」，<br>很快都能变成「明天见」。</p>
+            <p id="hello">这一年，有些日子原本很普通，<br>和你聊了几句，就开心了好久。</p>
+            <p id="blessing">我把三个心愿挂上了圣诞树。<br>愿你拆到最想要的那份礼物，<br>愿你牵挂的人也正惦记着你，<br>也愿我们说的每一句「下次见」，<br>很快都能变成「明天见」。</p>
             <p class="sign">圣诞节快乐！<svg aria-hidden="true" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="M15 30C6 19 0 5 8 4c6-1 8 9 9 12C20 8 31 0 35 4c7 7-11 21-20 26Z"/></svg></p>
           </article>
-          <div class="actions">
+          <div class="actions friends-actions">
+            <button id="another" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15.7-4L21 9m0-6v6h-6M21 14A9 9 0 0 1 5.3 18L3 15m0 6v-6h6"/></svg>再拆一封</button>
             <button id="poster" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3.5 17 5-4 3.5 3 4.5-5.5 4.5 5"/></svg>保存贺卡</button>
             <button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13.8 4-4M8 10l-3 3a4.3 4.3 0 006.1 6.1l3-3m2-2.1 3-3a4.3 4.3 0 00-6.1-6.1l-3 3"/></svg>复制链接</button>
           </div>

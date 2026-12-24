@@ -101,7 +101,11 @@
     letter.hidden=showPoster; poster.hidden=!showPoster; $('fallback').hidden=true;
     $('dialog').setAttribute('aria-labelledby',showPoster?'save-title':'friend');
     $('close').setAttribute('aria-label',showPoster?'关闭贺卡':'收起信件');
-    if(showPoster && !$('print').hasAttribute('src')) $('print').src=posterURL;
+    if (showPoster) {
+      const source = $('image-link').dataset.card || posterURL;
+      if ($('print').getAttribute('src') !== source) $('print').src = source;
+      if (!onPhone) $('image-link').setAttribute('href',source);
+    }
     scroll.scrollTop=0;
   }
   function open(){
