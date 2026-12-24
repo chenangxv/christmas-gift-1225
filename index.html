@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>圣诞节快乐！送你一棵会发光的圣诞树 🎄</title>
+  <meta name="description" content="我把三个心愿挂上了圣诞树。拆开雪人手里的礼物，读一封写给你的圣诞信。">
+  <meta property="og:title" content="圣诞节快乐！送你一棵会发光的圣诞树 🎄">
+  <meta property="og:description" content="我把三个心愿挂上了圣诞树。拆开雪人手里的礼物，读一封写给你的圣诞信。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chenangxv.github.io/christmas-gift-1225/">
+  <meta property="og:image" content="https://chenangxv.github.io/christmas-gift-1225/cover.jpg?v=25">
+  <meta name="theme-color" content="#06173f">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="star.svg" type="image/svg+xml">
+  <link rel="preload" href="script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="letter.woff2?v=25" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css?v=25">
+  <script src="card.js?v=25" defer></script>
+  <script src="tree.js" defer></script>
+  <script src="scene.js" defer></script>
+</head>
+<body>
+  <main class="world" id="page">
+    <picture class="painting">
+      <source media="(max-aspect-ratio: 7/10)" srcset="phone.webp">
+      <source media="(max-aspect-ratio: 13/10)" srcset="square.webp">
+      <img src="night.webp" alt="月光下的雪夜小镇，戴红绒帽的雪人捧着金色蝴蝶结礼盒，身旁的圣诞树亮着暖灯。" fetchpriority="high">
+    </picture>
+    <div class="starlight" aria-hidden="true"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <canvas id="tree" role="button" aria-label="发光的圣诞树，轻触洒落星光，左右滑动旋转" tabindex="0"></canvas>
+    <div class="greeting">
+      <h1 lang="en" aria-label="Merry Christmas">
+        <span>Merry</span>
+        <span>Christmas</span>
+        <i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i><i class="glint g4"></i><i class="glint g5"></i>
+      </h1>
+      <p class="wish"><i aria-hidden="true"></i>圣诞快乐，愿你日日欢喜<i aria-hidden="true"></i></p>
+    </div>
+    <button id="parcel" type="button" tabindex="-1" aria-hidden="true"></button>
+    <div class="ribbon">
+      <button id="unwrap" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.8" y="11.8" width="26.4" height="5.9" rx="1.3"/><path d="M5 18v9.6a1.2 1.2 0 001.2 1.2h19.6a1.2 1.2 0 001.2-1.2V18M16 12v16.6M16 11.6C11.7 10.8 6 11 6 6.5c0-4.1 7.7-5.7 10 5.1Zm0 0C20.3 10.8 26 11 26 6.5c0-4.1-7.7-5.7-10 5.1Z"/>
+        </svg>
+        <span>拆开圣诞礼物</span>
+      </button>
+    </div>
+    <button id="swap" type="button" aria-label="切换到雪夜小镇">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="house" d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7M16 6V4h3v5"/><path class="fir" d="M12 2 5 10h3l-5 5h4l-5 5h20l-5-5h4l-5-5h3ZM12 20v3"/></svg>
+      <span>雪夜小镇</span>
+    </button>
+    <button id="music" type="button" title="播放音乐" aria-label="播放音乐" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M12 22.7V8l13-3v14.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 8l13-3v4l-13 3z"/>
+        <ellipse cx="8.5" cy="23.4" rx="4.7" ry="3.45" transform="rotate(-22 8.5 23.4)"/>
+        <ellipse cx="21.4" cy="20.2" rx="4.7" ry="3.45" transform="rotate(-22 21.4 20.2)"/>
+        <path class="off" d="M5 5L27 27" stroke="#0c2551" stroke-width="4" stroke-linecap="round"/>
+        <path class="off" d="M5 5L27 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <audio id="carol" src="chimes.mp3" loop preload="none" playsinline></audio>
+    <noscript><p class="plain">圣诞节快乐！愿你拆到最想要的那份礼物，愿你牵挂的人也正惦记着你，也愿我们说的每一句「下次见」，很快都能变成「明天见」。</p></noscript>
+  </main>
+  <section id="veil" hidden>
+    <div class="scroll">
+      <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="friend">
+        <button class="close" id="close" type="button" aria-label="收起信件">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <div class="letter-view">
+          <article class="paper">
+            <div class="post" aria-hidden="true">
+              <div class="stamp"></div>
+              <div class="cancel"><span>12.25</span></div>
+              <svg viewBox="0 0 68 31" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M0 6C16 -4 31 16 45 6S60 3 67 5M0 15C16 5 31 25 45 15S60 12 67 14M0 24C16 14 31 34 45 24S60 21 67 23"/>
+              </svg>
+            </div>
+            <h2 id="friend">亲爱的朋友，</h2>
+            <p>这一年，有些日子原本很普通，<br>和你聊了几句，就开心了好久。</p>
+            <p>我把三个心愿挂上了圣诞树。<br>愿你拆到最想要的那份礼物，<br>愿你牵挂的人也正惦记着你，<br>也愿我们说的每一句「下次见」，<br>很快都能变成「明天见」。</p>
+            <p class="sign">圣诞节快乐！<svg aria-hidden="true" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="M15 30C6 19 0 5 8 4c6-1 8 9 9 12C20 8 31 0 35 4c7 7-11 21-20 26Z"/></svg></p>
+          </article>
+          <div class="actions">
+            <button id="poster" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3.5 17 5-4 3.5 3 4.5-5.5 4.5 5"/></svg>保存贺卡</button>
+            <button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13.8 4-4M8 10l-3 3a4.3 4.3 0 006.1 6.1l3-3m2-2.1 3-3a4.3 4.3 0 00-6.1-6.1l-3 3"/></svg>复制链接</button>
+          </div>
+        </div>
+        <div class="poster-view" hidden>
+          <h2 id="save-title" class="sr">保存圣诞贺卡</h2>
+          <a id="image-link" href="wish.jpg?v=25" download="圣诞节快乐.jpg"><img id="print" alt="圣诞贺卡，长按图片保存" width="1080" height="2340"></a>
+          <p id="save-hint">长按图片保存到相册，再发给朋友</p>
+          <div class="actions"><button id="back" type="button">返回信件</button><button class="copy" type="button">复制链接</button></div>
+        </div>
+        <div id="fallback" hidden><label for="url">长按复制网页链接</label><input type="text" id="url" readonly></div>
+      </div>
+    </div>
+  </section>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
