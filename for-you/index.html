@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>乖乖，圣诞快乐！🎄</title>
+  <meta name="description" content="送给我的乖乖。树上的灯每闪一下，就算我偷偷说了一次「想你」。">
+  <meta property="og:title" content="乖乖，圣诞快乐！🎄">
+  <meta property="og:description" content="送给我的乖乖。树上的灯每闪一下，就算我偷偷说了一次「想你」。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chenangxv.github.io/christmas-gift-1225/for-you/">
+  <meta property="og:image" content="https://chenangxv.github.io/christmas-gift-1225/for-you/cover.jpg">
+  <meta name="theme-color" content="#06173f">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../star.svg" type="image/svg+xml">
+  <link rel="preload" href="../script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="letter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../winter.css?v=chimes">
+  <script src="../tree.js?v=chimes" defer></script>
+  <script src="../scene.js?v=chimes" defer></script>
+  <script src="../card.js?v=for-you" defer></script>
+  <style>
+    @font-face{font-family:GiftLetter;src:url(letter.woff2) format('woff2');font-display:swap}
+    :root{--hand:GiftLetter,"Kaiti SC",KaiTi,STKaiti,serif}
+    .tree-mode .wish{font-size:clamp(1.18rem,min(3.68vh,5.75vw),2.22rem);letter-spacing:.11em}
+    .paper .sign{font-size:1.31em}
+    .paper .stamp:before{background-image:url(cover.jpg)}
+    @media(max-height:510px) and (orientation:landscape){.tree-mode .wish{font-size:1rem}}
+  </style>
+</head>
+<body>
+  <main class="world tree-mode" id="page">
+    <canvas id="tree" role="button" aria-label="发光的圣诞树，轻触洒落星光，左右滑动旋转" tabindex="0"></canvas>
+    <div class="greeting">
+      <h1 lang="en" aria-label="Merry Christmas">
+        <span>Merry</span>
+        <span>Christmas</span>
+      </h1>
+      <p class="wish"><i aria-hidden="true"></i>乖乖，圣诞快乐！<i aria-hidden="true"></i></p>
+    </div>
+    <div class="ribbon">
+      <button id="unwrap" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.8" y="11.8" width="26.4" height="5.9" rx="1.3"/><path d="M5 18v9.6a1.2 1.2 0 001.2 1.2h19.6a1.2 1.2 0 001.2-1.2V18M16 12v16.6M16 11.6C11.7 10.8 6 11 6 6.5c0-4.1 7.7-5.7 10 5.1Zm0 0C20.3 10.8 26 11 26 6.5c0-4.1-7.7-5.7-10 5.1Z"/>
+        </svg>
+        <span>拆开圣诞礼物</span>
+      </button>
+    </div>
+    <button id="music" type="button" title="播放音乐" aria-label="播放音乐" aria-pressed="false">
+      <span id="listen" hidden>轻触开启音乐</span>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M12 22.7V8l13-3v14.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 8l13-3v4l-13 3z"/>
+        <ellipse cx="8.5" cy="23.4" rx="4.7" ry="3.45" transform="rotate(-22 8.5 23.4)"/>
+        <ellipse cx="21.4" cy="20.2" rx="4.7" ry="3.45" transform="rotate(-22 21.4 20.2)"/>
+        <path class="off" d="M5 5L27 27" stroke="#0c2551" stroke-width="4" stroke-linecap="round"/>
+        <path class="off" d="M5 5L27 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <audio id="carol" src="../chimes.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
+    <noscript><p class="plain">乖乖，圣诞快乐！树上的灯每闪一下，就算我偷偷说了一次「想你」。数不过来吧？我也数不过来。愿你每天都有小事值得开心。在我这里，乖乖也可以不乖。累了就来撒个娇，想抱多久，就抱多久。</p></noscript>
+  </main>
+  <section id="veil" hidden>
+    <div class="scroll">
+      <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="friend">
+        <button class="close" id="close" type="button" aria-label="收起信件">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <div class="letter-view">
+          <article class="paper">
+            <div class="post" aria-hidden="true">
+              <div class="stamp"></div>
+              <div class="cancel"><span>12.25</span></div>
+              <svg viewBox="0 0 68 31" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M0 6C16 -4 31 16 45 6S60 3 67 5M0 15C16 5 31 25 45 15S60 12 67 14M0 24C16 14 31 34 45 24S60 21 67 23"/>
+              </svg>
+            </div>
+            <h2 id="friend">我的乖乖，</h2>
+            <p>树上的灯每闪一下，<br>就算我偷偷说了一次「想你」。<br>数不过来吧？我也数不过来。</p>
+            <p>愿你每天都有小事值得开心。<br>在我这里，乖乖也可以不乖。<br>累了就来撒个娇，<br>想抱多久，就抱多久。</p>
+            <p class="sign">圣诞快乐，乖乖！<svg aria-hidden="true" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="M15 30C6 19 0 5 8 4c6-1 8 9 9 12C20 8 31 0 35 4c7 7-11 21-20 26Z"/></svg></p>
+          </article>
+          <div class="actions">
+            <button id="poster" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3.5 17 5-4 3.5 3 4.5-5.5 4.5 5"/></svg>保存贺卡</button>
+            <button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13.8 4-4M8 10l-3 3a4.3 4.3 0 006.1 6.1l3-3m2-2.1 3-3a4.3 4.3 0 00-6.1-6.1l-3 3"/></svg>复制链接</button>
+          </div>
+        </div>
+        <div class="poster-view" hidden>
+          <h2 id="save-title" class="sr">保存圣诞贺卡</h2>
+          <a id="image-link" href="wish.jpg" download="送给乖乖的圣诞贺卡.jpg"><img id="print" alt="圣诞贺卡，长按图片保存" width="1080" height="2340"></a>
+          <p id="save-hint">长按图片保存到相册，再发给朋友</p>
+          <div class="actions"><button id="back" type="button">返回信件</button><button class="copy" type="button">复制链接</button></div>
+        </div>
+        <div id="fallback" hidden><label for="url">长按复制网页链接</label><input type="text" id="url" readonly></div>
+      </div>
+    </div>
+  </section>
+  <div id="toast" data-copied="贺卡链接已复制" role="status" aria-live="polite"></div>
+</body>
+</html>

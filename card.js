@@ -139,7 +139,7 @@
       field.remove();
     }
     $('fallback').hidden=ok;
-    if(ok){notify('链接已复制，去微信发给朋友吧');return;}
+    if(ok){notify($('toast').dataset.copied || '链接已复制，去微信发给朋友吧');return;}
     $('url').value=shareURL;$('url').focus();$('url').select();$('url').scrollIntoView({block:'nearest'});
   }
   document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',copy));
