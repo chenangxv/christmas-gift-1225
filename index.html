@@ -4,41 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>圣诞节快乐！送你一棵会发光的圣诞树 🎄</title>
-  <meta name="description" content="我把三个心愿挂上了圣诞树。拆开雪人手里的礼物，读一封写给你的圣诞信。">
+  <meta name="description" content="我把三个心愿挂上了圣诞树。听着八音盒的旋律，拆开写给你的圣诞祝福。">
   <meta property="og:title" content="圣诞节快乐！送你一棵会发光的圣诞树 🎄">
-  <meta property="og:description" content="我把三个心愿挂上了圣诞树。拆开雪人手里的礼物，读一封写给你的圣诞信。">
+  <meta property="og:description" content="我把三个心愿挂上了圣诞树。听着八音盒的旋律，拆开写给你的圣诞祝福。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chenangxv.github.io/christmas-gift-1225/">
-  <meta property="og:image" content="https://chenangxv.github.io/christmas-gift-1225/cover.jpg?v=25">
+  <meta property="og:image" content="https://chenangxv.github.io/christmas-gift-1225/cover.jpg">
   <meta name="theme-color" content="#06173f">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="star.svg" type="image/svg+xml">
   <link rel="preload" href="script.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="letter.woff2?v=25" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="winter.css?v=25">
-  <script src="card.js?v=25" defer></script>
-  <script src="tree.js" defer></script>
-  <script src="scene.js" defer></script>
+  <link rel="preload" href="letter.woff2?v=chimes" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css?v=chimes">
+  <script src="tree.js?v=chimes" defer></script>
+  <script src="scene.js?v=chimes" defer></script>
+  <script src="card.js?v=chimes" defer></script>
 </head>
 <body>
-  <main class="world" id="page">
-    <picture class="painting">
-      <source media="(max-aspect-ratio: 7/10)" srcset="phone.webp">
-      <source media="(max-aspect-ratio: 13/10)" srcset="square.webp">
-      <img src="night.webp" alt="月光下的雪夜小镇，戴红绒帽的雪人捧着金色蝴蝶结礼盒，身旁的圣诞树亮着暖灯。" fetchpriority="high">
-    </picture>
-    <div class="starlight" aria-hidden="true"></div>
-    <canvas id="snow" aria-hidden="true"></canvas>
+  <main class="world tree-mode" id="page">
     <canvas id="tree" role="button" aria-label="发光的圣诞树，轻触洒落星光，左右滑动旋转" tabindex="0"></canvas>
     <div class="greeting">
       <h1 lang="en" aria-label="Merry Christmas">
         <span>Merry</span>
         <span>Christmas</span>
-        <i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i><i class="glint g4"></i><i class="glint g5"></i>
       </h1>
       <p class="wish"><i aria-hidden="true"></i>圣诞快乐，愿你日日欢喜<i aria-hidden="true"></i></p>
     </div>
-    <button id="parcel" type="button" tabindex="-1" aria-hidden="true"></button>
     <div class="ribbon">
       <button id="unwrap" type="button" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -47,11 +38,8 @@
         <span>拆开圣诞礼物</span>
       </button>
     </div>
-    <button id="swap" type="button" aria-label="切换到雪夜小镇">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="house" d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7M16 6V4h3v5"/><path class="fir" d="M12 2 5 10h3l-5 5h4l-5 5h20l-5-5h4l-5-5h3ZM12 20v3"/></svg>
-      <span>雪夜小镇</span>
-    </button>
     <button id="music" type="button" title="播放音乐" aria-label="播放音乐" aria-pressed="false">
+      <span id="listen" hidden>轻触开启音乐</span>
       <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
         <path d="M12 22.7V8l13-3v14.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M12 8l13-3v4l-13 3z"/>
@@ -61,7 +49,7 @@
         <path class="off" d="M5 5L27 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
     </button>
-    <audio id="carol" src="chimes.mp3" loop preload="none" playsinline></audio>
+    <audio id="carol" src="chimes.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
     <noscript><p class="plain">圣诞节快乐！愿你拆到最想要的那份礼物，愿你牵挂的人也正惦记着你，也愿我们说的每一句「下次见」，很快都能变成「明天见」。</p></noscript>
   </main>
   <section id="veil" hidden>
@@ -91,7 +79,7 @@
         </div>
         <div class="poster-view" hidden>
           <h2 id="save-title" class="sr">保存圣诞贺卡</h2>
-          <a id="image-link" href="wish.jpg?v=25" download="圣诞节快乐.jpg"><img id="print" alt="圣诞贺卡，长按图片保存" width="1080" height="2340"></a>
+          <a id="image-link" href="wish.jpg" download="圣诞节快乐.jpg"><img id="print" alt="圣诞贺卡，长按图片保存" width="1080" height="2340"></a>
           <p id="save-hint">长按图片保存到相册，再发给朋友</p>
           <div class="actions"><button id="back" type="button">返回信件</button><button class="copy" type="button">复制链接</button></div>
         </div>

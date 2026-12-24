@@ -186,16 +186,16 @@ class WinterTree{
       const x=(r*1000+wind)*sin(theta),y=1000*q+f*135+(1-light)*18*sin(ph+t*4);
       const twinkle=.79+.21*sin(2.9*t+ph);
       const band=clamp(1-abs(q-sweep)*14);
-      drawSprite(c,pine[k],x,y,size*(.78+.22*z+.18*light+band*.42),(.52+.37*z)*twinkle*(.37+.66*light+band*.5));
+      drawSprite(c,pine[k],x,y,size*(.78+.22*z+.18*light+band*.42),(.52+.37*z)*twinkle*(.95+.08*light+band*.5));
     }
     // Spiral of amber bulbs, each with its own depth, lens glow and timing.
     for(let j=0;j<970;j++){
       const p=j/970;
-      if(p>progress+.002)break;
+      const lit=.7+.3*smooth(-.05,0,progress-p);
       const q=1-p*.988,r=450*pow(q,.84),a=rot+.7+p*tau*4.85,z=cos(a);
       const x=r*sin(a),y=1000*q+r*.145*z;
-      const hot=clamp(1-(progress-p)*19)*(progress<1?1:0);
-      const fade=.09+.89*smooth(-.35,.4,z),scale=.8+.22*z;
+      const hot=clamp(1-abs(progress-p)*21)*(progress<1?1:0);
+      const fade=lit*(.09+.89*smooth(-.35,.4,z)),scale=.8+.22*z;
       drawSprite(c,glow,x,y,(j%6===1?26:12)*scale+21*hot,fade*(.75+.23*sin(t*3+j)));
       if(j%14===1)drawSprite(c,spark,x,y,(31+sin(t*2+j)*17)*scale,fade*.88);
       if(j%2===0){
@@ -205,7 +205,7 @@ class WinterTree{
     }
     for(const [r,a,q,ph,size] of this.bulbs){
       const z=cos(a+rot),x=1000*r*sin(a+rot),y=q*1000+135*r*z;
-      const u=.5+.5*cos(t*2.4+ph*6),fade=(.17+.79*smooth(-.2,.72,z))*smooth(-.12,.01,progress+q-1);
+      const u=.5+.5*cos(t*2.4+ph*6),fade=(.17+.79*smooth(-.2,.72,z))*(.75+.25*smooth(-.12,.01,progress+q-1));
       drawSprite(c,ph>5.35?ice:glow,x,y,size*(.53+.87*u),fade*.96);
       if(u>.72)drawSprite(c,ph>5.35?ice:spark,x,y,size*(1.4+ph*.07),fade*(u-.72)*2.8);
     }
@@ -214,7 +214,7 @@ class WinterTree{
       const z=cos(a+rot);
       if(z<-.12)continue;
       const x=1000*r*sin(a+rot),y=1000*q+135*r*z+8;
-      drawSprite(c,orb[kind],x,y,size*(.88+.12*z),smooth(-.12,.25,z)*(.3+.7*smooth(-.1,.04,progress+q-1)));
+      drawSprite(c,orb[kind],x,y,size*(.88+.12*z),smooth(-.12,.25,z)*(.9+.1*smooth(-.1,.04,progress+q-1)));
     }
     c.globalCompositeOperation='lighter';
     if(progress<1){
@@ -227,7 +227,7 @@ class WinterTree{
       drawSprite(c,i%4?glow:ice,sin(a)*(460*pow(q,.83)+p*174),q*995+30*cos(a),6+19*k*k,.65*(.4+.55*sin(spin*34+t*1.7)));
     }
     // The topper illuminates as the last loop of the ribbon reaches it.
-    const bright=smooth(2.41,2.82,t);
+    const bright=.58+.42*smooth(2.41,2.82,t);
     c.globalAlpha=1;
     star(c,0,0,47+18*bright+3*sin(t*2.1)+flash*13,bright+.28*sin(t*3)+flash*1.3,t);
     for(const dt of [t-2.7,burst]){

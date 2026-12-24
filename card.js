@@ -3,99 +3,105 @@
   const $ = id => document.getElementById(id);
   const page = $('page'), veil = $('veil'), audio = $('carol'), music = $('music');
   const shareURL = document.querySelector('meta[property="og:url"]').content;
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = window.matchMedia('(max-aspect-ratio: 7/10)');
-  const square = window.matchMedia('(max-aspect-ratio: 13/10)');
-  const snow = $('snow'), ctx = snow.getContext('2d');
-  const painting = document.querySelector('.painting');
-  const lights = document.querySelector('.starlight');
-  let width, height, flakes=[], tick, last=0, timer;
+  let timer;
   function notify(message) {
     clearTimeout(timer);
     $('toast').textContent = message;
     $('toast').classList.add('show');
     timer = setTimeout(()=>$('toast').classList.remove('show'),2300);
   }
+  const cue = $('listen');
+  let waiting = true, manualPause = false, backgroundPause = false;
+  let attempt = 0;
   function songState() {
-    const on = !audio.paused;
-    music.setAttribute('aria-pressed', String(on));
-    music.title = on ? '暂停音乐' : '播放音乐';
+    const audible = !audio.paused && !audio.muted;
+    music.setAttribute('aria-pressed', String(audible));
+    music.title = audible ? '暂停音乐' : '播放音乐';
     music.setAttribute('aria-label', music.title);
+    if (audible || manualPause) cue.hidden = true;
   }
-  music.addEventListener('click', async ()=>{
-    if (!audio.paused) { audio.pause(); return; }
-    try { await audio.play(); } catch { notify('音乐暂时无法播放，请稍后再试'); songState(); }
-  });
-  audio.addEventListener('play', songState);
-  audio.addEventListener('pause', songState);
-  window.addEventListener('pagehide',()=>audio.pause());
-  function refresh() {
-    const r = page.getBoundingClientRect();
-    width=r.width; height=r.height;
-    const density = Math.min(devicePixelRatio||1, 2);
-    snow.width=width*density; snow.height=height*density;
-    if (ctx) ctx.setTransform(density,0,0,density,0,0);
-    flakes = Array.from({length:Math.min(155,Math.ceil(width*height/8100)+20)},()=>{
-      const t = Math.random()**2;
-      return {x:Math.random()*width, y:Math.random()*height, phase:Math.random()*Math.PI*2,
-        radius:.5+2.1*t, v:11+24*t, opacity:.26+.52*Math.random()};
-    });
-    const spots = portrait.matches ?
-      [[90,50.5,1.8],[88.5,55],[82,58.4],[94,60],[83.7,65.3],[77.5,68.2],[88.1,69.7],[97,68.8],[83,75.5],[76,77],[93,78.2],[43.6,68.7],[60.1,68.1]] :
-      square.matches ?
-      [[87.5,40.4,1.9],[85.8,48.5],[91.1,51.1],[83.1,55],[94,58],[79.3,64.3],[84.5,63.2],[94.7,69.8],[82.5,74.6],[60.8,73.8],[46.9,76.6]] :
-      [[89.4,17.3,2.2],[89.4,29.1],[86,34.4],[92.9,36.2],[85.6,40.8],[95,45],[83.7,45.7],[81,49.5],[94.3,56.3],[91.2,61],[83.5,60.5],[78.1,63.6],[80,69.8],[92.4,73.4],[76.2,78],[47.4,79.9],[64.6,77.5]];
-    lights.replaceChildren();
-    const bounds = painting.getBoundingClientRect();
-    spots.forEach(([x,y,s=1],i)=>{
-      const dot = document.createElement('b');
-      dot.style.cssText = 'left:'+(bounds.left+x*bounds.width/100)+'px;top:'+(bounds.top+y*bounds.height/100)+'px;--d:'+(Math.max(18,Math.min(60,width*.041))*s)+'px;--dur:'+(1.28+.25*(i%5))+'s;--delay:'+(-.69*i)+'s';
-      lights.appendChild(dot);
-    });
-    run();
-  }
-  function fall(t) {
-    tick = requestAnimationFrame(fall);
-    if(t-last<32) return;
-    const d = Math.min(.08,(t-last)/1000); last=t;
-    ctx.clearRect(0,0,width,height);
-    ctx.fillStyle='#fff';
-    for(const f of flakes){
-      f.y+=f.v*d;
-      f.x+=(4+9*Math.sin(t*.00068+f.phase))*d;
-      if(f.y>height+4){f.y=-4; f.x=Math.random()*width;}
-      if(f.x>width+4) f.x=-3;
-      const middle = Math.abs(f.x-width/2)<width*(portrait.matches ? .38 : .22) && f.y<.54*height;
-      ctx.globalAlpha=f.opacity*(middle ? .37 : 1);
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.radius,0,Math.PI*2); ctx.fill();
+  function startMusic(byButton = false) {
+    if (document.hidden || manualPause || !audio.paused) return;
+    const current = ++attempt;
+    function denied(err) {
+      if (current !== attempt || !audio.paused || manualPause || document.hidden) return;
+      songState();
+      if (err && err.name === 'AbortError') return;
+      cue.hidden = false;
+      if (byButton) notify('音乐暂时无法播放，请稍后再试');
     }
+    try {
+      if (byButton && audio.error) audio.load();
+      const play = audio.play();
+      if (play && typeof play.catch === 'function') play.catch(denied);
+    } catch (error) { denied(error); }
   }
-  function run(){
-    cancelAnimationFrame(tick);
-    if(page.classList.contains("tree-mode")||!ctx||calm.matches||!veil.hidden||document.hidden) return;
-    last=performance.now(); tick=requestAnimationFrame(fall);
+  // Some mobile browsers require play() in a user gesture.
+  function firstTouch(e) {
+    if (waiting && !music.contains(e.target)) startMusic();
   }
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(refresh);
-    observer.observe(page);
-    observer.observe(painting);
-  } else window.addEventListener('resize',refresh);
-  window.addEventListener('load',refresh,{once:true});
-  document.addEventListener('visibilitychange',run);
-  window.addEventListener('winterview',run);
-  if(calm.addEventListener) calm.addEventListener('change',run);
-  refresh();
+  function requestOnLoad() {
+    if (waiting) startMusic();
+  }
+  for (const event of ['pointerdown','touchend','click','keydown']) {
+    document.addEventListener(event,firstTouch,{capture:true,passive:true});
+  }
+  document.addEventListener('WeixinJSBridgeReady',requestOnLoad,{once:true});
+  audio.addEventListener('play',songState);
+  audio.addEventListener('playing',()=>{
+    waiting = false;
+    audio.autoplay = false;
+    songState();
+  });
+  audio.addEventListener('pause',songState);
+  music.addEventListener('click',()=>{
+    if (!audio.paused) {
+      manualPause = true;
+      waiting = false;
+      audio.autoplay = false;
+      attempt++;
+      audio.pause();
+      songState();
+    } else {
+      manualPause = false;
+      waiting = true;
+      startMusic(true);
+    }
+  });
+  function hide() {
+    backgroundPause = backgroundPause || !audio.paused;
+    attempt++;
+    audio.pause();
+  }
+  function show() {
+    if (document.hidden) return;
+    if (backgroundPause && !manualPause) waiting = true;
+    backgroundPause = false;
+    requestOnLoad();
+  }
+  document.addEventListener('visibilitychange',()=>document.hidden ? hide() : show());
+  window.addEventListener('pagehide',hide);
+  window.addEventListener('pageshow',e=>{ if (e.persisted) show(); });
+  if (!audio.paused && audio.readyState >= 3) {
+    waiting = false;
+    audio.autoplay = false;
+  }
+  songState();
+  requestOnLoad();
+  setTimeout(()=>{if(waiting && audio.paused && !manualPause) cue.hidden=false},1100);
+
 
   const letter = document.querySelector('.letter-view'), poster = document.querySelector('.poster-view');
   const scroll = document.querySelector('.scroll');
   const onPhone = matchMedia('(pointer: coarse)').matches || /MicroMessenger|Android|iPhone|iPad/i.test(navigator.userAgent);
+  const posterURL = $('image-link').getAttribute('href');
   if(onPhone) $('image-link').removeAttribute('href');
   else $('save-hint').textContent='点击图片，保存带二维码的贺卡';
   function setView(showPoster){
     letter.hidden=showPoster; poster.hidden=!showPoster; $('fallback').hidden=true;
     $('dialog').setAttribute('aria-labelledby',showPoster?'save-title':'friend');
     $('close').setAttribute('aria-label',showPoster?'关闭贺卡':'收起信件');
-    if(showPoster && !$('print').hasAttribute('src')) $('print').src=$('image-link').getAttribute('data-src')||'wish.jpg?v=25';
+    if(showPoster && !$('print').hasAttribute('src')) $('print').src=posterURL;
     scroll.scrollTop=0;
   }
   function open(){
@@ -103,14 +109,11 @@
     page.setAttribute('inert','');
     $('close').focus({preventScroll:true});
     scroll.scrollTop=0;
-    run();
   }
   function close(){
     veil.hidden=true; page.removeAttribute('inert');
     $('unwrap').focus({preventScroll:true});
-    run();
   }
-  $('parcel').addEventListener('click',open);
   $('unwrap').addEventListener('click',open);
   $('close').addEventListener('click',close);
   scroll.addEventListener('click',e=>{if(e.target===scroll)close()});
