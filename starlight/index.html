@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>圣诞快乐，送给闪闪发光的你 🎄</title>
+  <meta name="description" content="圣诞树上藏了八封写给你的信。想把平时没说出口的夸奖，一句一句，说给你听。">
+  <meta property="og:title" content="圣诞快乐，送给闪闪发光的你 🎄">
+  <meta property="og:description" content="圣诞树上藏了八封写给你的信。想把平时没说出口的夸奖，一句一句，说给你听。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chenangxv.github.io/christmas-gift-1225/starlight/">
+  <meta property="og:image" content="https://chenangxv.github.io/christmas-gift-1225/cover.jpg">
+  <meta name="theme-color" content="#06173f">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../star.svg" type="image/svg+xml">
+  <link rel="preload" href="../script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="letter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../winter.css?v=post12">
+  <script src="../tree.js?v=chimes" defer></script>
+  <script src="../scene.js?v=chimes" defer></script>
+  <script src="letters.js" defer></script>
+  <script src="../card.js?v=post12" defer></script>
+  <style>
+    @font-face{font-family:StarLetter;src:url(letter.woff2) format('woff2');font-display:swap}
+    :root{--hand:StarLetter,"Kaiti SC",KaiTi,STKaiti,serif}
+    .tree-mode .wish{top:77.2%;font-size:clamp(1.03rem,min(3.65vh,5.34vw),2.25rem);letter-spacing:.075em;color:#fff0c6}
+    .whisper{position:absolute;left:50%;top:82.45%;transform:translate(-50%,-50%);width:max-content;margin:0;color:#ffeadb;font-size:clamp(.91rem,min(2.5vh,4.11vw),1.47rem);letter-spacing:.057em;line-height:1.45;text-shadow:0 1px 5px #061531}
+    .paper h2{font-size:1.22em}
+    #veil{background:#020d22ed}
+    .paper .sign{font-size:1.37em}
+    .paper #hello,.paper #blessing{line-height:1.71;margin-top:1em}
+    @media(max-height:685px){
+      .paper #hello,.paper #blessing{line-height:1.54;margin-top:.75em}
+      .tree-mode .ribbon{bottom:3.4%}
+    }
+    @media(max-height:550px) and (orientation:landscape){
+      .tree-mode .wish{top:75.2%;font-size:clamp(.88rem,4.05vh,1.28rem)}
+      .whisper{top:81.5%;font-size:clamp(.78rem,3.35vh,1rem)}
+      .tree-mode .ribbon{bottom:1.85%}
+    }
+    @media(max-width:355px){.paper #hello,.paper #blessing{font-size:.97em}}
+  </style>
+</head>
+<body>
+  <main class="world tree-mode" id="page">
+    <canvas id="tree" role="button" aria-label="发光的圣诞树，轻触洒落星光，左右滑动旋转" tabindex="0"></canvas>
+    <div class="greeting">
+      <h1 lang="en" aria-label="Merry Christmas">
+        <span>Merry</span>
+        <span>Christmas</span>
+      </h1>
+      <p class="wish"><i aria-hidden="true"></i><span id="wish-text">圣诞快乐，闪闪发光的你</span><i aria-hidden="true"></i></p>
+      <p class="whisper" id="spark">你一笑，树上的灯都得加把劲。</p>
+    </div>
+    <div class="ribbon">
+      <button id="unwrap" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.8" y="11.8" width="26.4" height="5.9" rx="1.3"/><path d="M5 18v9.6a1.2 1.2 0 001.2 1.2h19.6a1.2 1.2 0 001.2-1.2V18M16 12v16.6M16 11.6C11.7 10.8 6 11 6 6.5c0-4.1 7.7-5.7 10 5.1Zm0 0C20.3 10.8 26 11 26 6.5c0-4.1-7.7-5.7-10 5.1Z"/>
+        </svg>
+        <span>拆开写给你的信</span>
+      </button>
+    </div>
+    <button id="music" type="button" title="播放音乐" aria-label="播放音乐" aria-pressed="false">
+      <span id="listen" hidden>轻触开启音乐</span>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M12 22.7V8l13-3v14.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 8l13-3v4l-13 3z"/>
+        <ellipse cx="8.5" cy="23.4" rx="4.7" ry="3.45" transform="rotate(-22 8.5 23.4)"/>
+        <ellipse cx="21.4" cy="20.2" rx="4.7" ry="3.45" transform="rotate(-22 21.4 20.2)"/>
+        <path class="off" d="M5 5L27 27" stroke="#0c2551" stroke-width="4" stroke-linecap="round"/>
+        <path class="off" d="M5 5L27 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <audio id="carol" src="../chimes.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
+    <noscript><p class="plain">圣诞快乐！星星得努力闪上好半天，你只要弯一弯眼睛就赢了。愿你新的一年，笑得比今年还多！</p></noscript>
+  </main>
+  <section id="veil" hidden>
+    <div class="scroll">
+      <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="friend">
+        <button class="close" id="close" type="button" aria-label="收起信件">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <div class="letter-view">
+          <article class="paper" aria-live="polite" aria-atomic="true">
+            <div class="post" aria-hidden="true">
+              <div class="stamp"></div>
+              <div class="cancel"><span>12.25</span></div>
+              <svg viewBox="0 0 68 31" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M0 6C16 -4 31 16 45 6S60 3 67 5M0 15C16 5 31 25 45 15S60 12 67 14M0 24C16 14 31 34 45 24S60 21 67 23"/>
+              </svg>
+            </div>
+            <h2 id="friend">给爱笑的你，</h2>
+            <p id="hello">本来想把树上最亮的那颗星，<br>送给今天最好看的姑娘。<br>可一想到你笑起来的样子，<br>我忽然有点替星星紧张。</p>
+            <p id="blessing">毕竟它得努力闪上好半天，<br>你只要弯一弯眼睛就赢了。<br>愿你新的一年，笑得比今年还多！</p>
+            <p class="sign">圣诞节快乐！<svg aria-hidden="true" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="M15 30C6 19 0 5 8 4c6-1 8 9 9 12C20 8 31 0 35 4c7 7-11 21-20 26Z"/></svg></p>
+          </article>
+          <div class="actions friends-actions">
+            <button id="another" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15.7-4L21 9m0-6v6h-6M21 14A9 9 0 0 1 5.3 18L3 15m0 6v-6h6"/></svg>再拆一封</button>
+            <button id="poster" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3.5 17 5-4 3.5 3 4.5-5.5 4.5 5"/></svg>保存贺卡</button>
+            <button class="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13.8 4-4M8 10l-3 3a4.3 4.3 0 006.1 6.1l3-3m2-2.1 3-3a4.3 4.3 0 00-6.1-6.1l-3 3"/></svg>复制链接</button>
+          </div>
+        </div>
+        <div class="poster-view" hidden>
+          <h2 id="save-title" class="sr">保存圣诞贺卡</h2>
+          <a id="image-link" href="cards/01.jpg" download="写给你的圣诞贺卡.jpg"><img id="print" alt="圣诞贺卡，长按图片保存" width="1080" height="2340"></a>
+          <p id="save-hint">长按图片，收藏这份圣诞祝福</p>
+          <div class="actions"><button id="back" type="button">返回信件</button><button class="copy" type="button">复制链接</button></div>
+        </div>
+        <div id="fallback" hidden><label for="url">长按复制网页链接</label><input type="text" id="url" readonly></div>
+      </div>
+    </div>
+  </section>
+  <div id="toast" data-copied="圣诞贺卡链接已复制" role="status" aria-live="polite"></div>
+</body>
+</html>
